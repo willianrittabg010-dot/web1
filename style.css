@@ -78,3 +78,49 @@ footer p {
 .administracao td:last-child {
     white-space: nowrap;
 }
+
+.links-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 25px;
+}
+
+.filtros {
+    margin-bottom: 25px;
+}
+
+.filtros div {
+    margin-bottom: 12px;
+}
+
+.filtros label {
+    display: block;
+}
+
+.filtros input,
+.filtros select {
+    width: 100%;
+    max-width: 420px;
+}
+
+.projeto {
+    padding: 20px 0;
+    border-top: 1px solid #ccc;
+}
+
+.projeto h2 {
+    font-size: 21px;
+}
+
+.projeto p,
+#descricao {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.catalogo h1,
+.catalogo h2,
+.catalogo dd {
+    overflow-wrap: anywhere;
+}

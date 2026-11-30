@@ -4,13 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo de Projetos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
+    <script src="dados.js" defer></script>
+    <script src="catalogo.js" defer></script>
 </head>
 <body>
-    <main>
+    <main class="catalogo">
         <h1>Catálogo de projetos</h1>
-        <p><a href="output/pdf/proposta-catalogo-projetos.pdf">Proposta do projeto (PDF)</a></p>
-        <p><a href="admin.html">Área administrativa</a></p>
+        <p>Ideias de projetos que quero desenvolver.</p>
+        <nav class="links-pagina" aria-label="Navegação">
+            <a href="output/pdf/proposta-catalogo-projetos.pdf">Proposta do projeto (PDF)</a>
+            <a href="admin.html">Área administrativa</a>
+        </nav>
+
+        <form id="filtros" class="filtros" role="search" hidden>
+            <div>
+                <label for="busca">Buscar projeto</label>
+                <input id="busca" type="search" placeholder="Nome ou descrição">
+            </div>
+            <div>
+                <label for="categoria">Categoria</label>
+                <select id="categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+            <button type="reset">Limpar</button>
+        </form>
+
+        <p id="mensagem" role="status">Carregando projetos…</p>
+        <noscript>Ative o JavaScript para consultar os projetos.</noscript>
+        <section id="lista-projetos" aria-label="Projetos"></section>
     </main>
     <footer>
         <p>@willianE.Ritta</p>

@@ -9,7 +9,6 @@ const camposPorSecao = {
     tecnologias: [{ chave: 'nome', titulo: 'Nome da tecnologia' }]
 };
 
-const chaveDados = 'web1-catalogo-v1';
 const botoes = document.querySelectorAll('[data-secao]');
 const cadastro = document.querySelector('#cadastro');
 const formulario = document.querySelector('#formulario');
@@ -27,17 +26,7 @@ let idEmEdicao = null;
 
 async function iniciar() {
     try {
-        const dadosSalvos = localStorage.getItem(chaveDados);
-        if (dadosSalvos === null) {
-            const resposta = await fetch('dados.json');
-            if (!resposta.ok) throw new Error('Arquivo de dados indisponível');
-            dados = await resposta.json();
-        } else {
-            dados = JSON.parse(dadosSalvos);
-        }
-        if (!dados || !Object.keys(camposPorSecao).every(chave => Array.isArray(dados[chave]))) {
-            throw new Error('Dados inválidos');
-        }
+        dados = await carregarDados();
     } catch {
         mensagem.textContent = location.protocol === 'file:'
             ? 'Abra o site no GitHub Pages ou por um servidor local para carregar os cadastros.'
